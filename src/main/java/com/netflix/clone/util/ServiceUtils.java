@@ -5,30 +5,29 @@ import com.netflix.clone.dao.VideoRepository;
 import com.netflix.clone.entity.User;
 import com.netflix.clone.entity.Video;
 import com.netflix.clone.exception.ResourceNotFoundException;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 public class ServiceUtils {
+    private final UserRepository userRepository;
+    private final VideoRepository videoRepository;
 
-    @Autowired
-    private UserRepository userRepository;
+    public ServiceUtils(UserRepository userRepository, VideoRepository videoRepository) {
+        this.userRepository = userRepository;
+        this.videoRepository = videoRepository;
+    }
 
-    @Autowired
-    private VideoRepository videoRepository;
-
-    public User getUserByEmailOrThrow(String email){
+    public User getUserByEmailOrThrow(String email) {
         return userRepository.findByEmail(email)
-                .orElseThrow(()-> new ResourceNotFoundException("User not found with email: " +email));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
     }
 
-    public User getUserByIdOrThrow(Long id){
-        return userRepository
-                .findById(id)
-                .orElseThrow(()-> new ResourceNotFoundException("User not found with id:" +id));
+    public User getUserByIdOrThrow(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
     }
 
-    public Video getVideoByIdOrThrow(long id) {
+    public Video getVideoByIdOrThrow(Long id) {
         return videoRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Video not found with id: " + id));
     }
